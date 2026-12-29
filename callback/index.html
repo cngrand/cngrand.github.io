@@ -1,8 +1,22 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Tesla OAuth Callback</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 20px}
-pre{background:#f4f4f4;padding:16px;border-radius:8px;white-space:pre-wrap;word-break:break-all}</style></head>
-<body><h1>Tesla OAuth Authorization Complete</h1>
-<p>Copy this ENTIRE URL (including code= and state=) back to your assistant:</p>
-<pre id="u"></pre>
-<script>document.getElementById('u').textContent=location.href;</script>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tesla 授权回调</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>授权完成，正在把结果送回 Home Assistant…</p>
+<p>如果没有自动跳转，请确认你连着家里 Wi-Fi，然后点这里：
+<a id="go" href="#">送回 Home Assistant</a></p>
+<script>
+  // Forward Tesla's code+state to HA on the home LAN.
+  // HA resumes the config flow at /auth/external/callback.
+  var target = "http://192.168.31.62:8123/auth/external/callback" + window.location.search;
+  document.getElementById("go").href = target;
+  if (window.location.search.indexOf("code=") !== -1 || window.location.search.indexOf("error=") !== -1) {
+    setTimeout(function () { window.location.replace(target); }, 600);
+  }
+</script>
+</body>
+</html>
