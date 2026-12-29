@@ -1,1 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><title>OAuth Callback</title></head><body><h1>Authorization complete</h1><p>Copy the URL from the address bar into your client.</p><script>document.body.innerHTML += "<pre>"+location.href+"</pre>";</script></body></html>
